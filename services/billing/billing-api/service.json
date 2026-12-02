@@ -1,0 +1,14 @@
+{
+  "appName": "billing-api",
+  "appType": "backend",
+  "stack": "billing",
+  "port": 4210,
+  "featuresEnabled": [
+    "prisma"
+  ],
+  "dependsOn": [
+    "billing-api-migrator"
+  ],
+  "healthCheckPath": "/health",
+  "schemaVersion": 1
+}

@@ -1,0 +1,12 @@
+{
+  "appName": "checkout-app",
+  "appType": "frontend",
+  "stack": "billing",
+  "port": 3001,
+  "basePath": "/checkout-app",
+  "dependsOn": [
+    "billing-api"
+  ],
+  "healthCheckPath": "/",
+  "schemaVersion": 1
+}

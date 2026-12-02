@@ -1,0 +1,14 @@
+{
+  "appName": "dashboard-api",
+  "appType": "backend",
+  "stack": "app",
+  "port": 4200,
+  "featuresEnabled": [
+    "prisma"
+  ],
+  "dependsOn": [
+    "dashboard-api-migrator"
+  ],
+  "healthCheckPath": "/health",
+  "schemaVersion": 1
+}
