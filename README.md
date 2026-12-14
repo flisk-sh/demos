@@ -22,4 +22,4 @@ flisk up
 Generated files (`.flisk/.flisk-out/`, Tiltfiles) are not committed: `flisk up` writes them on your machine.
 
 Flisk runs the stack locally on Docker + Tilt with live reload. It is not a deploy tool.
-Source: [github.com/flisk-sh/flisk](https://github.com/flisk-sh/flisk)
+Source: [github.com/flisk-sh/flisk-cli](https://github.com/flisk-sh/flisk-cli)
