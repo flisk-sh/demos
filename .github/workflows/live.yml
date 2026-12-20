@@ -31,9 +31,7 @@ on:
         required: true
 
 # contents: write pushes and deletes live/<id>; actions: read counts the live runs.
-permissions:
-  contents: write
-  actions: read
+permissions: {}
 
 env:
   ID: ${{ github.event.client_payload.id || inputs.id }}
@@ -46,6 +44,9 @@ env:
 
 jobs:
   live:
+    permissions:
+      contents: write
+      actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 355
     concurrency:
