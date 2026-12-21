@@ -36,7 +36,6 @@ permissions: {}
 env:
   ID: ${{ github.event.client_payload.id || inputs.id }}
   TILT_VERSION: 0.37.8
-  FLISK_VERSION: latest # the build that writes each demo branch installs latest; an older CLI cannot read its files
   CLOUDFLARED_VERSION: 2026.10.3
   BUN_VERSION: 1.2.x
   LIVE_MINUTES: ${{ vars.LIVE_MINUTES || 120 }}
@@ -125,6 +124,10 @@ jobs:
           curl -fsSL -o "$RUNNER_TEMP/cloudflared.deb" \
             "https://github.com/cloudflare/cloudflared/releases/download/${CLOUDFLARED_VERSION}/cloudflared-linux-amd64.deb"
           sudo dpkg -i "$RUNNER_TEMP/cloudflared.deb"
+          # The build records the CLI that wrote this branch, so the two cannot drift apart.
+          # A branch without the record predates it: those run on 1.4.88.
+          FLISK_VERSION=$(cat "$GITHUB_WORKSPACE/$PROJECT/.flisk/cli-version" 2>/dev/null || echo 1.4.88)
+          [[ "$FLISK_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::bad flisk version in the demo branch"; exit 1; }
           npm i -g "@flisk-sh/flisk@${FLISK_VERSION}"
           tilt version
           cloudflared --version
