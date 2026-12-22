@@ -118,10 +118,10 @@ jobs:
       - name: Install Tilt, cloudflared and flisk
         if: steps.claim.outputs.live == 'true'
         run: |
-          curl -fsSL -o "$RUNNER_TEMP/tilt.tgz" \
+          curl --proto =https -fsSL -o "$RUNNER_TEMP/tilt.tgz" \
             "https://github.com/tilt-dev/tilt/releases/download/v${TILT_VERSION}/tilt.${TILT_VERSION}.linux.x86_64.tar.gz"
           sudo tar -xz -C /usr/local/bin -f "$RUNNER_TEMP/tilt.tgz" tilt
-          curl -fsSL -o "$RUNNER_TEMP/cloudflared.deb" \
+          curl --proto =https -fsSL -o "$RUNNER_TEMP/cloudflared.deb" \
             "https://github.com/cloudflare/cloudflared/releases/download/${CLOUDFLARED_VERSION}/cloudflared-linux-amd64.deb"
           sudo dpkg -i "$RUNNER_TEMP/cloudflared.deb"
           # The build records the CLI that wrote this branch, so the two cannot drift apart.
