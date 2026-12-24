@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(flisk status:*)",
+      "Bash(flisk doctor:*)",
+      "Bash(flisk config verify:*)",
+      "mcp__flisk__status",
+      "mcp__flisk__doctor",
+      "mcp__flisk__config_verify",
+      "mcp__flisk__resource_list",
+      "mcp__flisk__stack_list",
+      "mcp__flisk__network_list",
+      "mcp__flisk__logs"
+    ],
+    "ask": [
+      "Bash(git push:*)"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/flisk-generated-guard.mjs\""
+          }
+        ]
+      }
+    ]
+  }
+}
