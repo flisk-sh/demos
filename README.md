@@ -23,3 +23,7 @@ Generated files (`.flisk/.flisk-out/`, Tiltfiles) are not committed: `flisk up` 
 
 Flisk runs the stack locally on Docker + Tilt with live reload. It is not a deploy tool.
 Source: [github.com/flisk-sh/flisk-cli](https://github.com/flisk-sh/flisk-cli)
+
+The same demos from your AI agent, over MCP:
+
+<a href="https://mcps.flisk.si/#flisk-demo"><img width="380" height="200" src="https://mcps.flisk.si/card/flisk-demo.svg" alt="Personal Demos MCP server"></a>
