@@ -1,0 +1,18 @@
+{
+  "name": "flisk-ecommerce-example",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "services/*/*"
+  ],
+  "scripts": {
+    "flisk:project": "flisk project --yes",
+    "flisk:dry-run": "flisk up --dry-run",
+    "flisk:up": "flisk up"
+  },
+  "devDependencies": {
+    "@flisk-sh/flisk": "1.4.86"
+  }
+}
